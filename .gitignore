@@ -1,0 +1,29 @@
+# Environment
+.env
+.env.local
+.env.production
+
+# Virtual Environment
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# Alembic
+alembic/versions/*.pyc
