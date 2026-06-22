@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 
 from app.database import engine, Base
-from app.routers import auth, portfolios, holdings, transactions, prices
+from app.routers import auth, portfolios, holdings, transactions, prices, analytics
 
 load_dotenv()
 
@@ -46,6 +46,7 @@ app.include_router(portfolios.router)
 app.include_router(holdings.router)
 app.include_router(transactions.router)
 app.include_router(prices.router)
+app.include_router(analytics.router)
 
 @app.get("/")
 def root():

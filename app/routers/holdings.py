@@ -30,7 +30,7 @@ def create_holding(portfolio_id: int, payload: HoldingCreate, db: DbDep, current
         raise HTTPException(status_code=404, detail="Portfolio not found")
     holding = Holding(
     portfolio_id=portfolio_id,
-    coin_id=payload.symbol.lower(),
+    coin_id=payload.name.lower().replace(" ", "-"),
     coin_symbol=payload.symbol.upper(),
     coin_name=payload.name,
     quantity=payload.quantity,
