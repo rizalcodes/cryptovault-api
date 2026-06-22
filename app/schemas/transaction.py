@@ -17,13 +17,17 @@ class TransactionCreate(BaseModel):
     holding_id: int = Field(..., description="ID of the holding")
     transaction_type: TransactionType = Field(..., description="buy or sell")
     quantity: float = Field(..., gt=0, description="Amount of coin transacted")
-    price_per_coin: float = Field(..., gt=0, description="Price per coin in USD at time of transaction")
-    notes: Optional[str] = Field(None, max_length=500, description="Optional notes")
+    price_per_coin: float = Field(..., gt=0, description="Price per coin in USD")
+    notes: Optional[str] = Field(None, max_length=500)
 
 
 class TransactionResponse(BaseModel):
     id: int
     holding_id: int
+    portfolio_id: int
+    coin_id: str
+    coin_symbol: str
+    coin_name: str
     transaction_type: TransactionType
     quantity: float
     price_per_coin: float

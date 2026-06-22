@@ -25,3 +25,4 @@ class Holding(Base):
 
     # Relationships
     portfolio = relationship("Portfolio", back_populates="holdings")
+    transactions = relationship("Transaction", back_populates="holding", cascade="all, delete-orphan")

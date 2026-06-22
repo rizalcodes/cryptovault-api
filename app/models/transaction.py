@@ -13,8 +13,6 @@ class TransactionType(str, enum.Enum):
     """Enum for transaction types."""
     BUY = "buy"
     SELL = "sell"
-    TRANSFER_IN = "transfer_in"
-    TRANSFER_OUT = "transfer_out"
 
 
 class Transaction(Base):
@@ -23,6 +21,8 @@ class Transaction(Base):
     __tablename__ = "transactions"
 
     id = Column(Integer, primary_key=True, index=True)
+    holding_id = Column(Integer, ForeignKey("holdings.id"), nullable=False)
+    portfolio_id = Column(Integer, ForeignKey("portfolios.id"), nullable=False)
     coin_id = Column(String, nullable=False)
     coin_symbol = Column(String, nullable=False)
     coin_name = Column(String, nullable=False)
@@ -31,8 +31,8 @@ class Transaction(Base):
     price_per_coin = Column(Float, nullable=False)
     total_value = Column(Float, nullable=False)
     notes = Column(String, nullable=True)
-    portfolio_id = Column(Integer, ForeignKey("portfolios.id"), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
 
     # Relationships
     portfolio = relationship("Portfolio", back_populates="transactions")
+    holding = relationship("Holding", back_populates="transactions")
